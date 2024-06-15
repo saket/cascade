@@ -1,6 +1,7 @@
 plugins {
   id "com.dropbox.dropshots" version "0.4.1"
   id "wtf.emulator.gradle" version "0.15.1"
+  id "org.jetbrains.kotlin.plugin.compose" version "2.0.0"
 }
 
 apply plugin: 'com.android.library'
@@ -23,9 +24,6 @@ android {
   buildFeatures {
     compose = true
     buildConfig = true
-  }
-  composeOptions {
-    kotlinCompilerExtensionVersion = versions.composeCompiler
   }
   kotlinOptions {
     jvmTarget = "1.8"
