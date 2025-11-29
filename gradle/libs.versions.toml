@@ -1,0 +1,79 @@
+[versions]
+android-gradle = "8.1.2"
+minSdk = "23"
+compileSdk = "34"
+kotlin = "1.9.10"
+composeUi = "1.5.2"
+composeCompiler = "1.5.3"
+composeUiMaterial3 = "1.1.2"
+activityCompose = "1.7.2"
+appCompat = "1.6.1"
+testParamInjector = "1.12"
+recyclerView = "1.3.1"
+ktx = "1.12.0"
+paparazzi = "1.3.1"
+roborazzi = "1.7.0-alpha-4"
+material = "1.9.0"
+taptargetview = "1.13.3"
+introshowcaseview = "1.0.7"
+junit = "4.13.2"
+truth = "1.1.5"
+hamcrest = "1.3"
+robolectric = "4.10.3"
+testCore = "1.5.0"
+testRules = "1.5.0"
+testJunitExt = "1.1.5"
+dropshots = "0.4.1"
+emulator-gradle = "0.15.1"
+maven-publish = "0.25.3"
+dokka = "1.9.0"
+
+[libraries]
+# Compose & AndroidX
+activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activityCompose" }
+compose-ui = { module = "androidx.compose.ui:ui", version.ref = "composeUi" }
+compose-ui-tooling = { module = "androidx.compose.ui:ui-tooling", version.ref = "composeUi" }
+compose-foundation = { module = "androidx.compose.foundation:foundation", version.ref = "composeUi" }
+compose-material3 = { module = "androidx.compose.material3:material3", version.ref = "composeUiMaterial3" }
+compose-icons-extended = { module = "androidx.compose.material:material-icons-extended", version.ref = "composeUi" }
+
+# AndroidX & Core
+appcompat = { module = "androidx.appcompat:appcompat", version.ref = "appCompat" }
+ktx = { module = "androidx.core:core-ktx", version.ref = "ktx" }
+recyclerview = { module = "androidx.recyclerview:recyclerview", version.ref = "recyclerView" }
+
+# Material & UI
+material = { module = "com.google.android.material:material", version.ref = "material" }
+taptargetview = { module = "com.getkeepsafe.taptargetview:taptargetview", version.ref = "taptargetview" }
+introshowcaseview = { module = "com.canopas.intro-showcase-view:introshowcaseview", version.ref = "introshowcaseview" }
+
+# Testing
+junit = { module = "junit:junit", version.ref = "junit" }
+truth = { module = "com.google.truth:truth", version.ref = "truth" }
+hamcrest = { module = "org.hamcrest:hamcrest-core", version.ref = "hamcrest" }
+testparaminjector = { module = "com.google.testparameterinjector:test-parameter-injector", version.ref = "testParamInjector" }
+robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectric" }
+test-core = { module = "androidx.test:core-ktx", version.ref = "testCore" }
+test-rules = { module = "androidx.test:rules", version.ref = "testRules" }
+test-junit-ext = { module = "androidx.test.ext:junit-ktx", version.ref = "testJunitExt" }
+
+# Compose Test
+compose-ui-test = { module = "androidx.compose.ui:ui-test-junit4", version.ref = "composeUi" }
+compose-ui-manifest = { module = "androidx.compose.ui:ui-test-manifest", version.ref = "composeUi" }
+
+# Roborazzi / Paparazzi
+paparazzi = { module = "app.cash.paparazzi:paparazzi", version.ref = "paparazzi" }
+roborazzi = { module = "io.github.takahirom.roborazzi:roborazzi", version.ref = "roborazzi" }
+roborazzi-junit = { module = "io.github.takahirom.roborazzi:roborazzi-junit-rule", version.ref = "roborazzi" }
+
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "android-gradle" }
+android-library = { id = "com.android.library", version.ref = "android-gradle" }
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+paparazzi = { id = "app.cash.paparazzi", version.ref = "paparazzi" }
+roborazzi = { id = "io.github.takahirom.roborazzi", version.ref = "roborazzi" }
+dropshots = { id = "com.dropbox.dropshots", version.ref = "dropshots" }
+emulator = { id = "wtf.emulator.gradle", version.ref = "emulator-gradle" }
+maven-publish = { id = "com.vanniktech.maven.publish", version.ref = "maven-publish" }
+dokka = { id = "org.jetbrains.dokka", version.ref = "dokka" }
