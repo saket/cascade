@@ -15,12 +15,14 @@ import android.view.View.SCROLLBARS_INSIDE_OVERLAY
 import android.view.ViewGroup.LayoutParams
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
+import android.view.accessibility.AccessibilityEvent
 import androidx.annotation.MenuRes
 import androidx.appcompat.view.SupportMenuInflater
 import androidx.appcompat.view.menu.MenuBuilder
 import androidx.appcompat.view.menu.MenuItemImpl
 import androidx.appcompat.view.menu.SubMenuBuilder
 import androidx.appcompat.widget.PopupMenu
+import androidx.core.view.ViewCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.RecyclerView.RecycledViewPool
@@ -53,6 +55,7 @@ open class CascadePopupMenu @JvmOverloads constructor(
      * to avoid cross-drawing of menus during their entry/exit transition. Return
      * `null` to use the background set in XML theme.
      */
+
     val background: () -> Drawable? = { null },
     val menuList: (RecyclerView) -> Unit = {},
     val menuTitle: (MenuHeaderViewHolder) -> Unit = {},
@@ -64,6 +67,13 @@ open class CascadePopupMenu @JvmOverloads constructor(
       if (backstack.isNotEmpty() && backstack.peek() is SubMenu) {
         val currentMenu = backstack.pop() as SubMenuBuilder
         showMenu(currentMenu.parentMenu as MenuBuilder, goingForward = false)
+
+        // Announce navigation for accessibility
+        popup.contentView.post {
+          popup.contentView.sendAccessibilityEvent(
+            AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED
+          )
+        }
       }
     }
   }
@@ -73,13 +83,14 @@ open class CascadePopupMenu @JvmOverloads constructor(
     // is known before hand. Note to self: If fixedWidth ever needs to be
     // removed, copy over MenuPopup.measureIndividualMenuWidth().
     popup.width = fixedWidth
-    popup.height = WRAP_CONTENT // Doesn't work on API 21 without this.
+    popup.height = WRAP_CONTENT
 
     popup.setMargins(
       start = context.dip(4),
       end = context.dip(4),
       bottom = context.dip(4)
     )
+
     styler.background()?.let {
       popup.contentView.background = it
     }
@@ -104,11 +115,17 @@ open class CascadePopupMenu @JvmOverloads constructor(
         it.recycleChildrenOnDetach = true
         setRecycledViewPool(sharedViewPool)
       }
+
+      isFocusable = true
+      isFocusableInTouchMode = true
+      importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES
+
       isVerticalScrollBarEnabled = true
       scrollBarStyle = SCROLLBARS_INSIDE_OVERLAY
       styler.menuList(this)
 
       addOnScrollListener(OverScrollIfContentScrolls())
+
       adapter = CascadeMenuAdapter(
         items = buildModels(menu, canNavigateBack = backstack.isNotEmpty()),
         styler = styler,
@@ -116,11 +133,19 @@ open class CascadePopupMenu @JvmOverloads constructor(
         onTitleClick = { navigateBack() },
         onItemClick = { handleItemClick(it) }
       )
+
       layoutParams = LayoutParams(MATCH_PARENT, WRAP_CONTENT)
     }
 
     backstack.push(menu)
     popup.contentView.show(menuList, goingForward)
+
+    // Announce submenu transition for TalkBack
+    menuList.post {
+      menuList.sendAccessibilityEvent(
+        AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED
+      )
+    }
   }
 
   protected open fun handleItemClick(item: MenuItem) {
@@ -139,7 +164,7 @@ open class CascadePopupMenu @JvmOverloads constructor(
     }
   }
 
-// === APIs to maintain compatibility with PopupMenu === //
+  // === APIs to maintain compatibility with PopupMenu === //
 
   fun inflate(@MenuRes menuRes: Int) =
     SupportMenuInflater(context).inflate(menuRes, menuBuilder)
